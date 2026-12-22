@@ -120,14 +120,14 @@ export default function ThemeTemplate({ theme, data }: { theme: ThemeId; data: P
     <section key="socials"><h2 className={style.heading}>Find Me Online</h2><div className="mt-4 flex flex-wrap gap-3">{data.socialLinks.map((item,i)=><a key={i} href={item.url} target="_blank" rel="noopener noreferrer" className={`font-semibold ${style.link}`}>{item.platform} ↗</a>)}</div></section>
   );
 
-  const skillLevels = data.skillLevels?.length > 0 && (
-    <section key="skill-levels"><h2 className={style.heading}>Skill Proficiency</h2><div className="mt-4 space-y-3">{data.skillLevels.map((item,i)=><div key={i}><div className="flex justify-between text-sm"><b>{item.name}</b><span>{item.level}%</span></div><div className="mt-1 h-2 rounded-full bg-slate-200"><div className="h-2 rounded-full" style={{width:`${item.level}%`,backgroundColor:data.accentColor || "#2563eb"}}/></div></div>)}</div></section>
+  const skillLevels = (data.skillLevels?.length ?? 0) > 0 && (
+    <section key="skill-levels"><h2 className={style.heading}>Skill Proficiency</h2><div className="mt-4 space-y-3">{data.skillLevels!.map((item,i)=><div key={i}><div className="flex justify-between text-sm"><b>{item.name}</b><span>{item.level}%</span></div><div className="mt-1 h-2 rounded-full bg-slate-200"><div className="h-2 rounded-full" style={{width:`${item.level}%`,backgroundColor:data.accentColor || "#2563eb"}}/></div></div>)}</div></section>
   );
-  const testimonials = data.testimonials?.length > 0 && (
-    <section key="testimonials"><h2 className={style.heading}>Testimonials</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{data.testimonials.map((item,i)=><blockquote key={i} className={style.card}>“{item.quote}”<p className={`mt-2 text-sm ${style.muted}`}>{item.author}{item.role ? ` · ${item.role}` : ""}</p></blockquote>)}</div></section>
+  const testimonials = (data.testimonials?.length ?? 0) > 0 && (
+    <section key="testimonials"><h2 className={style.heading}>Testimonials</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{data.testimonials!.map((item,i)=><blockquote key={i} className={style.card}>“{item.quote}”<p className={`mt-2 text-sm ${style.muted}`}>{item.author}{item.role ? ` · ${item.role}` : ""}</p></blockquote>)}</div></section>
   );
-  const blogPosts = data.blogPosts?.length > 0 && (
-    <section key="blog"><h2 className={style.heading}>Writing & Learning</h2><div className="mt-4 space-y-3">{data.blogPosts.map((item)=><article key={item.id} className={style.card}><h3 className="font-bold">{item.title}</h3><p className={`mt-2 whitespace-pre-wrap text-sm ${style.muted}`}>{item.body}</p></article>)}</div></section>
+  const blogPosts = (data.blogPosts?.length ?? 0) > 0 && (
+    <section key="blog"><h2 className={style.heading}>Writing & Learning</h2><div className="mt-4 space-y-3">{data.blogPosts!.map((item)=><article key={item.id} className={style.card}><h3 className="font-bold">{item.title}</h3><p className={`mt-2 whitespace-pre-wrap text-sm ${style.muted}`}>{item.body}</p></article>)}</div></section>
   );
 
   const contact = (

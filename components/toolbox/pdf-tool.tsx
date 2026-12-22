@@ -111,7 +111,7 @@ function MergeTab() {
 
 function SplitTab() {
   const [file, setFile] = useState<File | null>(null), [pages, setPages] = useState(0), [mode, setMode] = useState<"range" | "every" | "all">("range"), [range, setRange] = useState(""), [every, setEvery] = useState(1); const job = useJob();
-  useEffect(() => { setPages(0); if (!file) return; let live = true; loadPdfLib().then(async ({ PDFDocument }) => { const d = await PDFDocument.load(await bytes(file)); if (live) setPages(d.getPageCount()); }).catch(e => live && job.run(async () => { throw e; })); return () => { live = false; }; /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [file]);
+  useEffect(() => { setPages(0); if (!file) return; let live = true; loadPdfLib().then(async ({ PDFDocument }) => { const d = await PDFDocument.load(await bytes(file)); if (live) setPages(d.getPageCount()); }).catch(e => { if (live) void job.run(async () => { throw e; }); }); return () => { live = false; }; /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [file]);
   const go = () => job.run(async p => {
     const { PDFDocument } = await loadPdfLib(); const src = await PDFDocument.load(await bytes(file!)), n = src.getPageCount(), name = base(file!.name);
     const make = async (idx: number[]) => { const d = await PDFDocument.create(); (await d.copyPages(src, idx)).forEach((pg: any) => d.addPage(pg)); return d.save(); };

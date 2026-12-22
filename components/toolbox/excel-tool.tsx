@@ -309,7 +309,7 @@ function CsvTab({ c }: { c: Ctx }) {
   const [one, setOne] = useState(true);
   const parsed = useMemo(() => items.map(it => { const d = delim === "auto" ? detectDelimiter(it.text) : delim === "tab" ? "\t" : delim; const raw = parseCsv(it.text, d); return { it, d, rows: tidy(raw.map(r => r.map(c => (numbers ? typeCell(c) : c === "" ? null : c)))) }; }), [items, delim, numbers]);
   const add = async (files: File[]) => {
-    try { const list = []; for (const f of files) { if (f.size > MAX_BYTES) throw new Error(`${f.name} is too large (${fmtSize(f.size)}).`); list.push({ id: sid(), name: f.name, text: decodeText(await f.arrayBuffer()), size: f.size }); } setItems(p => [...p, ...list]); setError(""); setDone(""); } catch (e) { fail(e); }
+    try { const list: { id: string; name: string; text: string; size: number }[] = []; for (const f of files) { if (f.size > MAX_BYTES) throw new Error(`${f.name} is too large (${fmtSize(f.size)}).`); list.push({ id: sid(), name: f.name, text: decodeText(await f.arrayBuffer()), size: f.size }); } setItems(p => [...p, ...list]); setError(""); setDone(""); } catch (e) { fail(e); }
   };
   const toBook = async () => {
     setBusy(true);
