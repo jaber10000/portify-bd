@@ -1,0 +1,56 @@
+.resume-paper.rd { display:flex; flex-direction:column; -webkit-print-color-adjust:exact; print-color-adjust:exact; overflow-wrap:anywhere; }
+.rd.rd :is(h1,h2,h3) { margin:0; color:inherit; }
+.rd h1 { font-size:28px!important; font-weight:800; } .rd h2 { font-size:12.5px!important; font-weight:600; margin-top:5px!important; opacity:.85; }
+.rd h3 { font-size:11.5px; font-weight:800; margin-bottom:8px!important; color:var(--a)!important; }
+.rd p { margin-top:3px; white-space:pre-line; font-size:10.5px; line-height:1.6; }
+.rd-mark { display:grid; place-items:center; width:70px; height:70px; flex:none; border-radius:50%; object-fit:cover; background:var(--a); color:#fff; font-size:23px; font-weight:800; }
+.rd-head { display:flex; flex-wrap:wrap; align-items:center; gap:16px; padding:30px 32px; }
+.rd-id { flex:1; min-width:180px; } .rd-contact { font-size:9.5px; line-height:1.7; }
+.rd-body { display:grid; grid-template-columns:1.7fr 1fr; gap:24px; padding:22px 32px 32px; flex:1; }
+.rd-s + .rd-s { margin-top:18px; } .rd-entry + .rd-entry { margin-top:11px; }
+.rd-line { display:flex; justify-content:space-between; gap:8px; } .rd-line b { font-size:11.5px; } .rd-line em { flex:none; font-size:9px; font-style:normal; color:#64748b; }
+.rd-sub { font-size:10px; color:#475569; }
+.rd-chips { display:flex; flex-wrap:wrap; gap:5px; } .rd-chips li { padding:3px 9px; border-radius:99px; font-size:9.5px; font-weight:600; background:color-mix(in srgb,var(--a) 13%,#fff); }
+
+.rd-spotlight-d .rd-head { background:#14122a; color:#fff; border-bottom:6px solid var(--a); }
+
+.rd-atlas-d .rd-head { border-bottom:1px solid #e2e8f0; }
+.rd-atlas-d .rd-mark { border-radius:20px; }
+.rd-atlas-d :is(.rd-exp,.rd-proj) .rd-entry { position:relative; margin:0; padding:0 0 12px 18px; border-left:2px solid color-mix(in srgb,var(--a) 30%,#fff); }
+.rd-atlas-d :is(.rd-exp,.rd-proj) .rd-entry::before { content:""; position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:#fff; border:3px solid var(--a); }
+.rd-atlas-d .rd-skills ul { display:block; counter-reset:s; } .rd-atlas-d .rd-skills li { counter-increment:s; display:flex; align-items:center; gap:8px; padding:4px 0; background:none; border-radius:0; border-bottom:1px solid #eef0f5; }
+.rd-atlas-d .rd-skills li::before { content:counter(s); display:grid; place-items:center; width:17px; height:17px; border-radius:6px; background:var(--a); color:#fff; font-size:8px; }
+
+.resume-paper.rd-prism-d { display:grid; grid-template-columns:35% 1fr; grid-template-rows:auto 1fr; }
+.rd-prism-d .rd-head { grid-row:1/3; flex-direction:column; align-items:flex-start; justify-content:flex-start; padding:30px 20px; color:#fff; background:linear-gradient(165deg,#181538,var(--a)); }
+.rd-prism-d .rd-id { flex:none; min-width:0; } .rd-prism-d h1 { font-size:22px!important; } .rd-prism-d .rd-mark { width:92px; height:92px; border:3px solid rgba(255,255,255,.6); background:rgba(255,255,255,.18); }
+.rd-prism-d .rd-body { grid-column:2; grid-row:1/3; display:block; padding:30px 24px; } .rd-prism-d .rd-side { margin-top:18px; }
+.rd-prism-d :is(.rd-exp,.rd-edu) .rd-entry { padding-left:12px; border-left:3px solid var(--a); }
+
+.rd-monogram-d { font-family:Georgia,serif!important; }
+.rd-monogram-d .rd-head { flex-direction:column; text-align:center; border-bottom:1px solid var(--a); margin:0 32px; padding:30px 0 20px; }
+.rd-monogram-d .rd-id { flex:none; } .rd-monogram-d .rd-mark { background:transparent; border:2px solid var(--a); color:var(--a); width:78px; height:78px; font-size:27px; font-weight:400; }
+.rd-monogram-d h1 { font-weight:400; font-size:32px!important; } .rd-monogram-d .rd-contact { display:flex; flex-wrap:wrap; justify-content:center; gap:3px 14px; }
+.rd-monogram-d .rd-chips li { background:none; border:1px solid var(--a); border-radius:2px; }
+
+.rd-horizon-d .rd-head { padding:34px 32px 0; color:#fff; background:var(--a); }
+.rd-horizon-d .rd-contact { display:flex; flex-wrap:wrap; gap:3px 16px; width:calc(100% + 64px); margin:8px -32px 0; padding:9px 32px; background:rgba(0,0,0,.24); }
+.rd-horizon-d .rd-mark { border-radius:14px; background:rgba(255,255,255,.22); }
+.rd-horizon-d h3 { padding-bottom:4px; border-bottom:2px solid var(--a); }
+
+.rd-cards-d { background:#f4f4f9!important; }
+.rd-cards-d .rd-head { margin:14px 14px 0; border-radius:16px; background:#fff; border-top:5px solid var(--a); padding:22px; }
+.rd-cards-d .rd-body { padding:12px 14px 20px; gap:12px; grid-template-columns:1.6fr 1fr; }
+.rd-cards-d .rd-s { padding:14px; border-radius:14px; background:#fff; } .rd-cards-d .rd-s + .rd-s { margin-top:10px; }
+
+/* gallery */
+.tpl-overlay { position:fixed; inset:0; z-index:80; display:flex; flex-direction:column; background:var(--canvas); color:var(--fg); animation:pt-page .35s ease backwards; }
+.tpl-top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 22px; border-bottom:1px solid var(--line); }
+.tpl-grid { flex:1; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill,240px); justify-content:center; gap:22px; padding:22px; align-content:start; }
+.tpl-card { text-align:left; animation:pt-rise .5s ease backwards; }
+.tpl-frame { position:relative; height:300px; overflow:hidden; border-radius:14px; background:#fff; border:2px solid var(--line); transition:transform .25s,border-color .25s,box-shadow .25s; }
+.tpl-frame > div { width:590px; transform:scale(.4); transform-origin:top left; pointer-events:none; position:absolute; left:0; top:0; }
+.tpl-card:hover .tpl-frame { transform:translateY(-6px); border-color:var(--color-brand-500); box-shadow:0 22px 40px -22px var(--color-brand-600); }
+.tpl-card[aria-pressed="true"] .tpl-frame { border-color:var(--color-brand-500); box-shadow:0 0 0 4px color-mix(in srgb,var(--color-brand-500) 30%,transparent); }
+.tpl-open { width:100%; margin-bottom:12px; padding:13px; border-radius:12px; font-size:13px; font-weight:800; color:#fff; background:linear-gradient(100deg,var(--color-brand-700),var(--color-brand-500)); }
+@media print { .tpl-overlay,.tpl-open { display:none!important; } }

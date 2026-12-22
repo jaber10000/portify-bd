@@ -1,0 +1,4 @@
+
+import {Suspense} from "react";import {connection} from "next/server";import {redirect} from "next/navigation";import {createClient} from "@/lib/supabase/server";import AdminShell from "@/components/admin/admin-shell";import AdminUsers from "@/components/dashboard/admin-users";
+async function Content(){await connection();const s=await createClient();const{data,error}=await s.auth.getClaims();if(error||!data?.claims)redirect("/admin/login");const email=String(data.claims.email||"").toLowerCase();if(!(process.env.PORTIFY_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).includes(email))redirect("/admin");return <AdminShell title="User directory" subtitle="Account lifecycle, user activity and portfolio ownership."><AdminUsers/></AdminShell>}
+export default function Page(){return <Suspense fallback={<div className="p-10">Loading user directory…</div>}><Content/></Suspense>}

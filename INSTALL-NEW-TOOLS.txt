@@ -1,0 +1,10 @@
+New tools (Smart Toolbox): Excel Toolkit, Image to Text (OCR), Website SEO Checker, Website Screenshot Tool.
+
+Excel + OCR work with no installs (engines are in public/vendor).
+SEO Checker works out of the box (server-side fetch with private-network protection).
+
+Website Screenshot Tool needs a browser on the server for best results:
+  npm i puppeteer-core                       (uses installed Chrome/Edge/Chromium, or set SCREENSHOT_CHROME_PATH)
+  npm i puppeteer-core @sparticuz/chromium   (serverless hosts such as Vercel)
+Without these it falls back to the external Microlink service (free tier limits; set MICROLINK_API_KEY to raise them,
+or SCREENSHOT_EXTERNAL=off to disable the fallback).

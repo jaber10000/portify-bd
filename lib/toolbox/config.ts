@@ -1,0 +1,61 @@
+export type ToolId = "qr" | "pdf" | "writing" | "savebox" | "reminders" | "excel" | "ocr" | "seo" | "screenshot" | "favicon" | "typing" | "icons" | "colors" | "vault" | "reading";
+export type ToolGroup = "daily" | "files" | "website" | "learn" | "design";
+export const GROUPS: { id: ToolGroup; title: string; note: string }[] = [
+  { id: "daily", title: "Everyday tools", note: "Quick helpers for study and job hunting." },
+  { id: "files", title: "Files and documents", note: "Work with spreadsheets, scans and images." },
+  { id: "learn", title: "Learning and records", note: "Read, practise and keep your important papers in order." },
+  { id: "design", title: "Design helpers", note: "Icons and colours for your portfolio and projects." },
+  { id: "website", title: "Website tools", note: "Check and capture any public website, including your own portfolio." },
+];
+export type ToolMeta = { id: ToolId; no: number; title: string; short: string; desc: string; points: string[]; href: string; icon: string; cloud: boolean; group: ToolGroup };
+
+export const TOOLS: ToolMeta[] = [
+  { id: "qr", no: 11, title: "QR & Link Generator", short: "QR codes", icon: "▦", href: "/toolbox/qr", cloud: false, group: "daily",
+    desc: "Make QR codes for your portfolio, CV and social links.",
+    points: ["Portfolio, CV, social, Wi-Fi, email and text", "Colours, size and error correction", "Download PNG or SVG"] },
+  { id: "pdf", no: 12, title: "PDF Toolkit", short: "PDF tools", icon: "▤", href: "/toolbox/pdf", cloud: false, group: "daily",
+    desc: "Merge, split, compress and convert PDFs without uploading them anywhere.",
+    points: ["Merge and split", "Compress", "Images to PDF and PDF to images"] },
+  { id: "writing", no: 13, title: "Writing Toolkit", short: "Writing", icon: "✎", href: "/toolbox/writing", cloud: false, group: "daily",
+    desc: "Count words, tidy text and catch common writing mistakes.",
+    points: ["Word, character and reading time", "Text formatter", "Grammar and style check"] },
+  { id: "savebox", no: 14, title: "Quick Save Box", short: "Save box", icon: "▧", href: "/toolbox/save-box", cloud: true, group: "daily",
+    desc: "Keep important text, links, code snippets and temporary notes in one place.",
+    points: ["Text, link, code and temporary items", "Search, tags and pins", "Private items hidden from admin"] },
+  { id: "reminders", no: 15, title: "Smart Reminder Center", short: "Reminders", icon: "◷", href: "/toolbox/reminders", cloud: true, group: "daily",
+    desc: "Every deadline, payment, class, assignment and interview in one list.",
+    points: ["Overdue, today and upcoming views", "Repeat, priority and alerts", "Add to calendar (.ics)"] },
+  { id: "excel", no: 16, title: "Excel Toolkit", short: "Excel", icon: "▥", href: "/toolbox/excel", cloud: false, group: "files",
+    desc: "Merge, split and clean spreadsheets, convert CSV to Excel, sort, filter and manage sheets.",
+    points: ["Merge and split workbooks", "Remove duplicate rows", "CSV to Excel, sort, filter and multiple sheets"] },
+  { id: "ocr", no: 17, title: "Image to Text (OCR)", short: "OCR", icon: "⌗", href: "/toolbox/ocr", cloud: false, group: "files",
+    desc: "Pull text out of photos, scans and scanned PDFs in English and Bangla.",
+    points: ["Bangla and English", "Scanned document clean-up", "Copy or download as TXT"] },
+  { id: "seo", no: 18, title: "Website SEO Checker", short: "SEO check", icon: "◎", href: "/toolbox/seo", cloud: false, group: "website",
+    desc: "Audit the SEO of any public page, including your portfolio, and get a report you can save.",
+    points: ["Title, description, headings and image alt", "Canonical, robots and social tags", "Downloadable audit report"] },
+  { id: "screenshot", no: 19, title: "Website Screenshot Tool", short: "Screenshots", icon: "▣", href: "/toolbox/screenshot", cloud: false, group: "website",
+    desc: "Capture every page of a website as its own image card and download the ones you need.",
+    points: ["Desktop, tablet and mobile", "Full-page or first screen", "PNG or JPG, one by one or all"] },
+  { id: "favicon", no: 20, title: "Favicon Generator", short: "Favicon", icon: "◉", href: "/toolbox/favicon", cloud: false, group: "website",
+    desc: "Turn your logo or any image into a complete website favicon set.",
+    points: ["16, 32 and 180 pixel sizes, plus 192 and 512", "ICO and PNG files", "Browser tab preview and ZIP download"] },
+  { id: "typing", no: 21, title: "Typing Speed Test", short: "Typing", icon: "⌨", href: "/toolbox/typing", cloud: true, group: "learn",
+    desc: "Test your typing speed and accuracy, and watch your progress over time.",
+    points: ["Words per minute and accuracy", "Mistakes counted", "History and personal best"] },
+  { id: "reading", no: 22, title: "Reading Tracker", short: "Reading", icon: "▭", href: "/toolbox/reading", cloud: true, group: "learn",
+    desc: "Read your PDF books here, pick up where you stopped, and track every book.",
+    points: ["Resume from your last page", "Important pages and highlights", "Progress, ratings and notes"] },
+  { id: "vault", no: 23, title: "Personal Digital Vault", short: "Vault", icon: "▣", href: "/toolbox/vault", cloud: true, group: "learn",
+    desc: "Keep documents, certificates, IDs, links and records organised in one private place.",
+    points: ["Categories and expiry dates", "Files stay on your device", "PIN lock and backup"] },
+  { id: "icons", no: 24, title: "Icon Explorer and SVG Downloader", short: "Icons", icon: "✦", href: "/toolbox/icons", cloud: false, group: "design",
+    desc: "Search over 2,000 open-source icons, preview them and download or copy the SVG.",
+    points: ["Search by name or topic", "Change size, colour and stroke", "Copy SVG or download SVG and PNG"] },
+  { id: "colors", no: 25, title: "Image Color Extractor", short: "Colours", icon: "◐", href: "/toolbox/colors", cloud: false, group: "design",
+    desc: "Find the main colours in any image and export a ready-to-use palette.",
+    points: ["Dominant colours with HEX, RGB and HSL", "Click the image to pick a colour", "Export CSS, JSON, Tailwind or PNG"] },
+];
+export const TOOL_IDS = TOOLS.map(t => t.id);
+export const isToolId = (v: unknown): v is ToolId => typeof v === "string" && (TOOL_IDS as string[]).includes(v);
+export const toolById = (id: ToolId) => TOOLS.find(t => t.id === id)!;

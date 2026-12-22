@@ -1,0 +1,4 @@
+
+import {Suspense} from "react";import {connection} from "next/server";import {redirect} from "next/navigation";import {createClient} from "@/lib/supabase/server";import AdminShell from "@/components/admin/admin-shell";import AdminReports from "@/components/admin/admin-reports";
+async function Content(){await connection();const s=await createClient();const{data,error}=await s.auth.getClaims();if(error||!data?.claims)redirect("/admin/login");const email=String(data.claims.email||"").toLowerCase();if(!(process.env.PORTIFY_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).includes(email))redirect("/admin");return <AdminShell title="Trust & verification" subtitle="Review abuse reports and verify user identities."><AdminReports/></AdminShell>}
+export default function Page(){return <Suspense fallback={<div className="p-10">Loading review queue…</div>}><Content/></Suspense>}

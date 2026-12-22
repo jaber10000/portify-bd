@@ -1,0 +1,3 @@
+
+import {NextResponse} from "next/server";import {createClient} from "@supabase/supabase-js";
+export async function GET(){const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY;if(!url||!key)return NextResponse.json({themes:null});const db=createClient(url,key,{auth:{autoRefreshToken:false,persistSession:false}});const{data,error}=await db.from("portify_themes").select("id,name,description,category,tier,preview_url,active").order("name");if(error)return NextResponse.json({themes:null});return NextResponse.json({themes:data||[]},{headers:{"Cache-Control":"no-store"}})}

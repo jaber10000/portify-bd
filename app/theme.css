@@ -1,0 +1,119 @@
+/* Theme tokens, accent palettes, page transitions and screen polish. Loaded after globals.css. */
+:root { --panel:#fff; --soft:#f4f4fa; --strong:#e4e4ef; --canvas:#f7f7fc; --fg:#15132b; --fg-2:#47455f; --fg-3:#706e89; --line:#e6e5f0; }
+html[data-theme="dark"]:not(#_) { --panel:#11111c; --soft:#181826; --strong:#2a2a3d; --canvas:#08080f; --fg:#f1f0fb; --fg-2:#c4c3d8; --fg-3:#9493ad; --line:#252537;
+  --background:var(--canvas); --foreground:var(--fg); --ink:var(--fg); --body:var(--fg-2); --muted:var(--fg-3); --wash:var(--canvas); --ui-border:var(--line); --ui-border-strong:#34344b; color-scheme:dark; }
+html[data-accent="violet"]{--color-brand-50:#f5f3ff;--color-brand-100:#ede9fe;--color-brand-200:#ddd6fe;--color-brand-300:#c4b5fd;--color-brand-400:#a78bfa;--color-brand-500:#8b5cf6;--color-brand-600:#7c3aed;--color-brand-700:#6d28d9;--color-brand-800:#5b21b6;--color-brand-900:#4c1d95;--color-brand-950:#2e1065;--color-violet-50:#f5f3ff;--color-violet-100:#ede9fe;--color-violet-200:#ddd6fe;--color-violet-300:#c4b5fd;--color-violet-400:#a78bfa;--color-violet-500:#8b5cf6;--color-violet-600:#7c3aed;--color-violet-700:#6d28d9;--color-violet-800:#5b21b6;--color-violet-900:#4c1d95;--color-violet-950:#2e1065;--color-indigo-50:#f5f3ff;--color-indigo-100:#ede9fe;--color-indigo-200:#ddd6fe;--color-indigo-300:#c4b5fd;--color-indigo-400:#a78bfa;--color-indigo-500:#8b5cf6;--color-indigo-600:#7c3aed;--color-indigo-700:#6d28d9;--color-indigo-800:#5b21b6;--color-indigo-900:#4c1d95;--color-indigo-950:#2e1065;--color-purple-50:#f5f3ff;--color-purple-100:#ede9fe;--color-purple-200:#ddd6fe;--color-purple-300:#c4b5fd;--color-purple-400:#a78bfa;--color-purple-500:#8b5cf6;--color-purple-600:#7c3aed;--color-purple-700:#6d28d9;--color-purple-800:#5b21b6;--color-purple-900:#4c1d95;--color-purple-950:#2e1065;--color-blue-50:#f5f3ff;--color-blue-100:#ede9fe;--color-blue-200:#ddd6fe;--color-blue-300:#c4b5fd;--color-blue-400:#a78bfa;--color-blue-500:#8b5cf6;--color-blue-600:#7c3aed;--color-blue-700:#6d28d9;--color-blue-800:#5b21b6;--color-blue-900:#4c1d95;--color-blue-950:#2e1065;--brand:#7c3aed;--brand-d:#6d28d9;--brand-l:#f5f3ff;--indigo:#7c3aed;--indigo-d:#6d28d9;--indigo-l:#f5f3ff;--portify-brand:#7c3aed;}
+html[data-accent="emerald"]{--color-brand-50:#ecfdf5;--color-brand-100:#d1fae5;--color-brand-200:#a7f3d0;--color-brand-300:#6ee7b7;--color-brand-400:#34d399;--color-brand-500:#10b981;--color-brand-600:#059669;--color-brand-700:#047857;--color-brand-800:#065f46;--color-brand-900:#064e3b;--color-brand-950:#022c22;--color-violet-50:#ecfdf5;--color-violet-100:#d1fae5;--color-violet-200:#a7f3d0;--color-violet-300:#6ee7b7;--color-violet-400:#34d399;--color-violet-500:#10b981;--color-violet-600:#059669;--color-violet-700:#047857;--color-violet-800:#065f46;--color-violet-900:#064e3b;--color-violet-950:#022c22;--color-indigo-50:#ecfdf5;--color-indigo-100:#d1fae5;--color-indigo-200:#a7f3d0;--color-indigo-300:#6ee7b7;--color-indigo-400:#34d399;--color-indigo-500:#10b981;--color-indigo-600:#059669;--color-indigo-700:#047857;--color-indigo-800:#065f46;--color-indigo-900:#064e3b;--color-indigo-950:#022c22;--color-purple-50:#ecfdf5;--color-purple-100:#d1fae5;--color-purple-200:#a7f3d0;--color-purple-300:#6ee7b7;--color-purple-400:#34d399;--color-purple-500:#10b981;--color-purple-600:#059669;--color-purple-700:#047857;--color-purple-800:#065f46;--color-purple-900:#064e3b;--color-purple-950:#022c22;--color-blue-50:#ecfdf5;--color-blue-100:#d1fae5;--color-blue-200:#a7f3d0;--color-blue-300:#6ee7b7;--color-blue-400:#34d399;--color-blue-500:#10b981;--color-blue-600:#059669;--color-blue-700:#047857;--color-blue-800:#065f46;--color-blue-900:#064e3b;--color-blue-950:#022c22;--brand:#059669;--brand-d:#047857;--brand-l:#ecfdf5;--indigo:#059669;--indigo-d:#047857;--indigo-l:#ecfdf5;--portify-brand:#059669;}
+html[data-accent="ocean"]{--color-brand-50:#ecfeff;--color-brand-100:#cffafe;--color-brand-200:#a5f3fc;--color-brand-300:#67e8f9;--color-brand-400:#22d3ee;--color-brand-500:#06b6d4;--color-brand-600:#0e7490;--color-brand-700:#155e75;--color-brand-800:#164e63;--color-brand-900:#134152;--color-brand-950:#083344;--color-violet-50:#ecfeff;--color-violet-100:#cffafe;--color-violet-200:#a5f3fc;--color-violet-300:#67e8f9;--color-violet-400:#22d3ee;--color-violet-500:#06b6d4;--color-violet-600:#0e7490;--color-violet-700:#155e75;--color-violet-800:#164e63;--color-violet-900:#134152;--color-violet-950:#083344;--color-indigo-50:#ecfeff;--color-indigo-100:#cffafe;--color-indigo-200:#a5f3fc;--color-indigo-300:#67e8f9;--color-indigo-400:#22d3ee;--color-indigo-500:#06b6d4;--color-indigo-600:#0e7490;--color-indigo-700:#155e75;--color-indigo-800:#164e63;--color-indigo-900:#134152;--color-indigo-950:#083344;--color-purple-50:#ecfeff;--color-purple-100:#cffafe;--color-purple-200:#a5f3fc;--color-purple-300:#67e8f9;--color-purple-400:#22d3ee;--color-purple-500:#06b6d4;--color-purple-600:#0e7490;--color-purple-700:#155e75;--color-purple-800:#164e63;--color-purple-900:#134152;--color-purple-950:#083344;--color-blue-50:#ecfeff;--color-blue-100:#cffafe;--color-blue-200:#a5f3fc;--color-blue-300:#67e8f9;--color-blue-400:#22d3ee;--color-blue-500:#06b6d4;--color-blue-600:#0e7490;--color-blue-700:#155e75;--color-blue-800:#164e63;--color-blue-900:#134152;--color-blue-950:#083344;--brand:#0e7490;--brand-d:#155e75;--brand-l:#ecfeff;--indigo:#0e7490;--indigo-d:#155e75;--indigo-l:#ecfeff;--portify-brand:#0e7490;}
+html[data-accent="rose"]{--color-brand-50:#fff1f2;--color-brand-100:#ffe4e6;--color-brand-200:#fecdd3;--color-brand-300:#fda4af;--color-brand-400:#fb7185;--color-brand-500:#f43f5e;--color-brand-600:#e11d48;--color-brand-700:#be123c;--color-brand-800:#9f1239;--color-brand-900:#881337;--color-brand-950:#4c0519;--color-violet-50:#fff1f2;--color-violet-100:#ffe4e6;--color-violet-200:#fecdd3;--color-violet-300:#fda4af;--color-violet-400:#fb7185;--color-violet-500:#f43f5e;--color-violet-600:#e11d48;--color-violet-700:#be123c;--color-violet-800:#9f1239;--color-violet-900:#881337;--color-violet-950:#4c0519;--color-indigo-50:#fff1f2;--color-indigo-100:#ffe4e6;--color-indigo-200:#fecdd3;--color-indigo-300:#fda4af;--color-indigo-400:#fb7185;--color-indigo-500:#f43f5e;--color-indigo-600:#e11d48;--color-indigo-700:#be123c;--color-indigo-800:#9f1239;--color-indigo-900:#881337;--color-indigo-950:#4c0519;--color-purple-50:#fff1f2;--color-purple-100:#ffe4e6;--color-purple-200:#fecdd3;--color-purple-300:#fda4af;--color-purple-400:#fb7185;--color-purple-500:#f43f5e;--color-purple-600:#e11d48;--color-purple-700:#be123c;--color-purple-800:#9f1239;--color-purple-900:#881337;--color-purple-950:#4c0519;--color-blue-50:#fff1f2;--color-blue-100:#ffe4e6;--color-blue-200:#fecdd3;--color-blue-300:#fda4af;--color-blue-400:#fb7185;--color-blue-500:#f43f5e;--color-blue-600:#e11d48;--color-blue-700:#be123c;--color-blue-800:#9f1239;--color-blue-900:#881337;--color-blue-950:#4c0519;--brand:#e11d48;--brand-d:#be123c;--brand-l:#fff1f2;--indigo:#e11d48;--indigo-d:#be123c;--indigo-l:#fff1f2;--portify-brand:#e11d48;}
+html[data-accent="amber"]{--color-brand-50:#fffbeb;--color-brand-100:#fef3c7;--color-brand-200:#fde68a;--color-brand-300:#fcd34d;--color-brand-400:#fbbf24;--color-brand-500:#f59e0b;--color-brand-600:#b45309;--color-brand-700:#92400e;--color-brand-800:#78350f;--color-brand-900:#5c2a0c;--color-brand-950:#451a03;--color-violet-50:#fffbeb;--color-violet-100:#fef3c7;--color-violet-200:#fde68a;--color-violet-300:#fcd34d;--color-violet-400:#fbbf24;--color-violet-500:#f59e0b;--color-violet-600:#b45309;--color-violet-700:#92400e;--color-violet-800:#78350f;--color-violet-900:#5c2a0c;--color-violet-950:#451a03;--color-indigo-50:#fffbeb;--color-indigo-100:#fef3c7;--color-indigo-200:#fde68a;--color-indigo-300:#fcd34d;--color-indigo-400:#fbbf24;--color-indigo-500:#f59e0b;--color-indigo-600:#b45309;--color-indigo-700:#92400e;--color-indigo-800:#78350f;--color-indigo-900:#5c2a0c;--color-indigo-950:#451a03;--color-purple-50:#fffbeb;--color-purple-100:#fef3c7;--color-purple-200:#fde68a;--color-purple-300:#fcd34d;--color-purple-400:#fbbf24;--color-purple-500:#f59e0b;--color-purple-600:#b45309;--color-purple-700:#92400e;--color-purple-800:#78350f;--color-purple-900:#5c2a0c;--color-purple-950:#451a03;--color-blue-50:#fffbeb;--color-blue-100:#fef3c7;--color-blue-200:#fde68a;--color-blue-300:#fcd34d;--color-blue-400:#fbbf24;--color-blue-500:#f59e0b;--color-blue-600:#b45309;--color-blue-700:#92400e;--color-blue-800:#78350f;--color-blue-900:#5c2a0c;--color-blue-950:#451a03;--brand:#b45309;--brand-d:#92400e;--brand-l:#fffbeb;--indigo:#b45309;--indigo-d:#92400e;--indigo-l:#fffbeb;--portify-brand:#b45309;}
+html[data-accent="slate"]{--color-brand-50:#f8fafc;--color-brand-100:#f1f5f9;--color-brand-200:#e2e8f0;--color-brand-300:#cbd5e1;--color-brand-400:#94a3b8;--color-brand-500:#64748b;--color-brand-600:#475569;--color-brand-700:#334155;--color-brand-800:#1e293b;--color-brand-900:#0f172a;--color-brand-950:#020617;--color-violet-50:#f8fafc;--color-violet-100:#f1f5f9;--color-violet-200:#e2e8f0;--color-violet-300:#cbd5e1;--color-violet-400:#94a3b8;--color-violet-500:#64748b;--color-violet-600:#475569;--color-violet-700:#334155;--color-violet-800:#1e293b;--color-violet-900:#0f172a;--color-violet-950:#020617;--color-indigo-50:#f8fafc;--color-indigo-100:#f1f5f9;--color-indigo-200:#e2e8f0;--color-indigo-300:#cbd5e1;--color-indigo-400:#94a3b8;--color-indigo-500:#64748b;--color-indigo-600:#475569;--color-indigo-700:#334155;--color-indigo-800:#1e293b;--color-indigo-900:#0f172a;--color-indigo-950:#020617;--color-purple-50:#f8fafc;--color-purple-100:#f1f5f9;--color-purple-200:#e2e8f0;--color-purple-300:#cbd5e1;--color-purple-400:#94a3b8;--color-purple-500:#64748b;--color-purple-600:#475569;--color-purple-700:#334155;--color-purple-800:#1e293b;--color-purple-900:#0f172a;--color-purple-950:#020617;--color-blue-50:#f8fafc;--color-blue-100:#f1f5f9;--color-blue-200:#e2e8f0;--color-blue-300:#cbd5e1;--color-blue-400:#94a3b8;--color-blue-500:#64748b;--color-blue-600:#475569;--color-blue-700:#334155;--color-blue-800:#1e293b;--color-blue-900:#0f172a;--color-blue-950:#020617;--brand:#475569;--brand-d:#334155;--brand-l:#f8fafc;--indigo:#475569;--indigo-d:#334155;--indigo-l:#f8fafc;--portify-brand:#475569;}
+
+/* ---------- Canvas and chrome ---------- */
+html[data-theme]:not(#_) body { background:var(--canvas)!important; color:var(--fg); }
+html[data-theme="dark"]:not(#_) :is(main,div).min-h-screen:is([class*="bg-slate-50"],[class*="bg-[#f"]):not(.portify-theme *) { background-color:var(--canvas)!important; }
+html[data-theme="dark"]:not(#_) :is(header.sticky,main > header.sticky,aside.sticky,aside.fixed,aside[class*="fixed"],.portify-back-button,[role="menu"],[role="dialog"],.portify-theme-popover) { background:var(--panel)!important; border-color:var(--line)!important; color:var(--fg); }
+html[data-theme="dark"]:not(#_) input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],.portify-theme *),
+html[data-theme="dark"]:not(#_) :is(textarea,select):not(.portify-theme *) { background-color:var(--soft)!important; border-color:var(--line)!important; color:var(--fg)!important; }
+html[data-theme="dark"]:not(#_) th { background:var(--soft); border-color:var(--line); } html[data-theme="dark"] td { border-color:var(--line); }
+html[data-theme="dark"]:not(#_) tbody tr:hover { background:var(--soft); }
+html[data-theme="dark"]:not(#_) header.sticky nav a:hover { background:var(--soft); color:var(--fg); }
+html[data-theme="dark"]:not(#_) :is(.btn-ink) { background:var(--color-brand-600); }
+html[data-theme="dark"]:not(#_) svg :is([fill="#fff"],[fill="#ffffff"]) { fill:var(--panel); }
+html[data-theme="dark"]:not(#_) svg [fill="#f8fafc"] { fill:var(--soft); }
+.btn-indigo { background:linear-gradient(135deg,var(--color-brand-600),var(--color-brand-500))!important; color:#fff; }
+
+/* ---------- Sidebar ---------- */
+.portify-side-brand-copy strong span { color:var(--color-brand-500); }
+.portify-side-link.is-active, .portify-side-sub-link.is-active { background:linear-gradient(100deg,var(--color-brand-700),var(--color-brand-500))!important; color:#fff!important; box-shadow:0 10px 22px -12px var(--color-brand-500); }
+.portify-side-link.is-active *, .portify-side-sub-link.is-active * { color:#fff!important; }
+.portify-side-link:not(.is-active):hover { translate:3px 0; }
+html[data-theme="dark"]:not(#_) .portify-sidebar { background:var(--panel)!important; border-color:var(--line)!important; --side-ink:var(--fg); --side-muted:var(--fg-3); --side-line:var(--line); }
+html[data-theme="dark"]:not(#_) .portify-sidebar :is(.portify-side-brand,.portify-side-link,.portify-side-group-trigger,.portify-side-sub-link,.portify-side-profile,.portify-side-pro) { color:var(--fg-2); }
+html[data-theme="dark"]:not(#_) .portify-sidebar :is(.portify-side-search,.portify-side-search-icon,.portify-side-toggle,.portify-side-logo,.portify-side-pro,.portify-side-profile,.portify-side-avatar) { background:var(--soft)!important; border-color:var(--line)!important; color:var(--fg)!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-search input { color:var(--fg)!important; background:transparent!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-link:not(.is-active):hover { background:var(--soft); color:var(--fg); }
+
+/* ---------- Page transitions ---------- */
+.portify-route-transition { animation:pt-page .5s cubic-bezier(.2,.8,.2,1) backwards!important; }
+@keyframes pt-page { from { opacity:0; transform:translateY(18px) scale(.99); filter:blur(5px); } to { opacity:1; transform:none; filter:none; } }
+.route-bar { position:fixed; inset:0 0 auto 0; height:3px; z-index:100; pointer-events:none; transform-origin:left; background:linear-gradient(90deg,var(--color-brand-600),var(--color-brand-300)); animation:pt-bar .7s cubic-bezier(.3,.7,.2,1) forwards; }
+@keyframes pt-bar { from { transform:scaleX(0); } 75% { transform:scaleX(1); opacity:1; } to { transform:scaleX(1); opacity:0; } }
+.portify-reveal-ready [data-reveal] { transform:translateY(16px); transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1)!important; }
+.portify-reveal-ready [data-reveal].is-revealed { transform:none; }
+.modal-in { animation:pt-page .35s ease backwards; }
+
+/* ---------- Appearance toggle ---------- */
+.appearance-fab { position:fixed; right:16px; bottom:16px; z-index:60; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--panel); color:var(--fg); border:1px solid var(--line); box-shadow:0 10px 28px -10px rgba(0,0,0,.35); }
+.appearance-fab:hover { transform:translateY(-2px); }
+.appearance-fab svg { width:20px; height:20px; animation:pt-turn .45s ease; }
+@keyframes pt-turn { from { transform:rotate(-90deg) scale(.5); opacity:0; } }
+.appearance-switch { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:12px; padding:4px; border-radius:10px; background:var(--soft); }
+.appearance-switch button { border-radius:8px; padding:7px; font-size:12px; font-weight:700; color:var(--fg-3); text-transform:capitalize; }
+.appearance-switch button[aria-pressed="true"] { background:var(--panel); color:var(--fg); }
+
+/* ---------- Dashboard ---------- */
+.stat-icon { background:linear-gradient(135deg,var(--color-brand-600),var(--color-brand-400))!important; color:#fff!important; }
+.donut { display:flex; flex-wrap:wrap; align-items:center; gap:28px; }
+.donut svg { width:150px; height:150px; }
+.donut circle { fill:none; stroke-width:16; }
+.donut .arc { stroke-linecap:butt; animation:pt-arc 1s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes pt-arc { from { stroke-dasharray:0 100; } }
+.donut text { fill:var(--fg); font-size:21px; font-weight:800; }
+.donut li { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--fg-2); margin-top:10px; }
+.donut li i { width:10px; height:10px; border-radius:50%; } .donut li b { margin-left:auto; padding-left:24px; color:var(--fg); }
+
+/* ---------- Auth ---------- */
+.auth { display:grid; min-height:100vh; background:var(--canvas); }
+@media (min-width:1024px) { .auth { grid-template-columns:1.05fr 1fr; } }
+.auth-art { display:none; position:relative; overflow:hidden; margin:14px; border-radius:26px; padding:44px; color:#fff; background:linear-gradient(150deg,#0d0b1f 20%,var(--color-brand-950) 60%,var(--color-brand-700)); }
+@media (min-width:1024px) { .auth-art { display:flex; flex-direction:column; justify-content:space-between; gap:32px; } }
+.auth-art h2 { font-size:38px!important; line-height:1.12; max-width:13ch; }
+.auth-sheets { position:relative; height:300px; }
+.auth-sheet { position:absolute; width:190px; height:250px; padding:18px; border-radius:14px; background:#fff; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); animation:pt-float 7s ease-in-out infinite; }
+.auth-sheet i { display:block; height:6px; margin-top:10px; border-radius:4px; background:#e4e3ef; }
+.auth-sheet i.h { height:10px; width:65%; background:#211d45; } .auth-sheet i.a { width:40%; background:var(--color-brand-500); }
+.auth-sheet b { display:block; width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--color-brand-300),var(--color-brand-600)); }
+.auth-sheet:nth-child(1) { left:4%; top:36px; rotate:-9deg; } .auth-sheet:nth-child(2) { left:30%; top:0; z-index:2; animation-delay:-2s; } .auth-sheet:nth-child(3) { left:57%; top:44px; rotate:8deg; animation-delay:-4s; }
+@keyframes pt-float { 50% { transform:translateY(-12px); } }
+.auth-main { position:relative; display:flex; align-items:center; justify-content:center; padding:80px 20px 48px; }
+.auth-box { width:100%; max-width:420px; animation:pt-page .55s ease backwards; }
+.auth-tabs { display:grid; grid-template-columns:1fr 1fr; padding:4px; border-radius:12px; background:var(--soft); margin-bottom:28px; }
+.auth-tabs a { text-align:center; padding:9px; border-radius:9px; font-size:14px; font-weight:700; color:var(--fg-3); }
+.auth-tabs a[aria-current] { background:var(--panel); color:var(--fg); box-shadow:0 2px 8px rgba(0,0,0,.12); }
+.auth-input { width:100%; margin-top:7px; padding:12px 14px; border:1px solid var(--line); border-radius:11px; font-size:14px; font-weight:400; background:var(--panel); color:var(--fg); }
+.auth-btn { width:100%; border-radius:11px; padding:13px; font-size:14px; font-weight:700; color:#fff; background:linear-gradient(100deg,var(--color-brand-700),var(--color-brand-500)); box-shadow:0 14px 28px -16px var(--color-brand-500); }
+.auth-btn:hover:not(:disabled) { transform:translateY(-1px); }
+.meter { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:8px; }
+.meter i { height:4px; border-radius:4px; background:var(--strong); transition:background .3s; } .meter i.on { background:var(--color-brand-500); }
+.choice { display:flex; align-items:center; gap:14px; padding:18px; border-radius:14px; border:1px solid var(--line); background:var(--panel); transition:transform .2s,border-color .2s; }
+.choice:hover { transform:translateY(-3px); border-color:var(--color-brand-500); }
+
+/* ---------- Profile ---------- */
+.profile-card { border:1px solid var(--line); background:var(--panel); border-radius:20px; overflow:hidden; }
+.profile-banner { position:relative; height:190px; background-size:200% 200%; animation:pt-drift 14s ease-in-out infinite alternate; }
+@keyframes pt-drift { to { background-position:100% 100%; } }
+.banner-aurora { background-image:linear-gradient(120deg,#1e1246,var(--color-brand-600),#38bdf8,#1e1246); }
+.banner-dusk { background-image:linear-gradient(120deg,#2b1055,#c0487a,#f59e0b,#2b1055); }
+.banner-forest { background-image:linear-gradient(120deg,#052e2b,#0f9d75,#a3e635,#052e2b); }
+.banner-graphite { background-image:linear-gradient(120deg,#09090f,#2f2f47,#09090f,#4b4b6b); }
+.banner-picker { position:absolute; right:14px; top:14px; display:flex; gap:8px; padding:7px; border-radius:99px; background:rgba(0,0,0,.35); }
+.banner-picker button { width:22px; height:22px; border-radius:50%; border:2px solid transparent; animation:none; background-size:100%; } .banner-picker button[aria-pressed="true"] { border-color:#fff; }
+.profile-head { display:flex; flex-wrap:wrap; align-items:flex-end; gap:18px; padding:0 24px 22px; }
+.profile-avatar { position:relative; display:grid; place-items:center; width:124px; height:124px; margin-top:-62px; border-radius:30px; border:5px solid var(--panel); background:var(--soft); color:var(--color-brand-500); font-size:42px; font-weight:800; overflow:hidden; }
+.profile-avatar img { width:100%; height:100%; object-fit:cover; }
+
+@media print { .appearance-fab,.route-bar { display:none!important; } }
+@media (prefers-reduced-motion:reduce) { .portify-route-transition,.route-bar,.auth-sheet,.profile-banner,.auth-box,.donut .arc { animation:none!important; } .route-bar { display:none; } }
+
+/* panels that used gradients or dashed outlines */
+html[data-theme="dark"]:not(#_) :is(div,section,aside)[class*="bg-gradient-to"][class*="from-"][class*="-50"]:not(.portify-theme *) { background:var(--panel)!important; border-color:var(--line)!important; }
+html[data-theme="dark"]:not(#_) [class*="border-dashed"]:not(.portify-theme *) { background-color:transparent!important; border-color:var(--strong)!important; }
+html[data-theme="dark"] .portify-sidebar strong { color:var(--fg)!important; }
+/* flat surfaces in dark mode: no leftover light gradients */
+html[data-theme="dark"]:not(#_):not(#_) :is(div,section,article,aside,form,a,li,button)[class*="rounded-"][class*="bg-white"]:not(.portify-theme,.portify-theme *,.resume-paper,.resume-paper *,.theme-mock,.theme-mock *,.keep-light,.keep-light *,.profile-card,[class*="bg-white/1"],[class*="bg-white/2"],[aria-label^="Set resume"]) { background-image:none!important; background-color:var(--panel)!important; }
+html[data-theme="dark"]:not(#_) :is(div,section,article)[class*="rounded-"][class*="border"]:not(.portify-theme,.portify-theme *,.resume-paper,.resume-paper *,[class*="bg-"]) { background-image:none!important; }
+html[data-theme="dark"]:not(#_) .resume-paper { background:#fff!important; }
+html[data-theme="dark"]:not(#_):not(#_) :is(div,section,article,aside,form,a,button,li)[class*="rounded-"][class*="border"]:not(.portify-theme,.portify-theme *,.resume-paper,.resume-paper *,[class*="border-brand"],[class*="border-violet"],[class*="border-emerald"],[class*="border-rose"],[class*="border-red"],[class*="border-amber"],[aria-label^="Set resume"],[aria-pressed="true"]) { border-top-color:var(--line)!important; }
+[aria-label^="Set resume"] { background-image:none!important; }
+html[data-theme="dark"]:not(#_):not(#_) label[class*="rounded-full"][class*="bg-white"] { background:var(--soft)!important; }

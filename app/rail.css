@@ -1,0 +1,61 @@
+/* Always-present sidebar rail, consistent back button, dark sidebar states. */
+.app-rail { position:fixed; inset:0 auto 0 0; z-index:100; width:84px; pointer-events:none; }
+.app-rail > .portify-sidebar { pointer-events:auto; position:fixed!important; inset:10px auto 10px 10px!important; margin:0!important; height:auto!important; transition:width .42s cubic-bezier(.22,1,.36,1),padding .35s cubic-bezier(.22,1,.36,1),box-shadow .3s,transform .4s cubic-bezier(.22,1,.36,1)!important; }
+.app-rail.is-open > .portify-sidebar { box-shadow:0 30px 70px -28px rgba(30,20,80,.55)!important; }
+html[data-rail] body { padding-left:84px; }
+.app-rail > .portify-sidebar:not(.is-expanded) { cursor:pointer; }
+.app-rail .portify-side-link { cursor:pointer; }
+.app-rail .portify-side-search { animation:rail-fade .35s ease backwards .08s; }
+@keyframes rail-fade { from { opacity:0; transform:translateX(-8px); } }
+.app-rail.is-open .portify-side-label { animation:rail-fade .4s cubic-bezier(.22,1,.36,1) backwards; }
+.app-rail .portify-side-link.is-active::after { content:""; position:absolute; left:-15px; top:9px; bottom:9px; width:4px; border-radius:0 4px 4px 0; background:var(--color-brand-400); }
+.rail-scrim { position:fixed; inset:0; z-index:99; background:rgba(8,6,24,.45); backdrop-filter:blur(2px); animation:rail-fade-bg .25s ease; }
+@keyframes rail-fade-bg { from { opacity:0; } }
+
+
+@media (max-width:1023px) {
+  html[data-rail] body { padding-left:64px; }
+  .app-rail { width:64px; }
+  .app-rail > .portify-sidebar { inset:8px auto 8px 6px!important; }
+  .app-rail > .portify-sidebar.is-collapsed { width:52px!important; padding-inline:5px!important; border-radius:18px; }
+  .app-rail > .portify-sidebar.is-collapsed .portify-side-icon { width:38px; height:38px; flex-basis:38px; }
+  .app-rail > .portify-sidebar.is-collapsed :is(.portify-side-logo) { width:36px; height:36px; flex-basis:36px; }
+  .app-rail > .portify-sidebar.is-collapsed .portify-side-toggle { width:34px; }
+  .app-rail > .portify-sidebar.is-collapsed .portify-side-search-icon { width:38px; }
+  .app-rail > .portify-sidebar.is-collapsed .portify-side-profile { width:40px; }
+  .app-rail.is-open > .portify-sidebar { width:min(286px,calc(100vw - 20px))!important; }
+}
+
+/* Sidebar states in dark mode: readable text on every hover/active surface */
+html[data-theme="dark"]:not(#_) .portify-sidebar :is(.portify-side-link,.portify-side-group-trigger):not(.is-active):hover { background:color-mix(in srgb,var(--color-brand-500) 20%,var(--panel))!important; color:#fff!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar :is(.portify-side-link,.portify-side-group-trigger):not(.is-active):hover * { color:#fff!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar :is(.portify-side-link,.portify-side-group-trigger):not(.is-active):hover .portify-side-icon { background:color-mix(in srgb,var(--color-brand-500) 35%,transparent)!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-icon { background:transparent; color:var(--color-brand-300); }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-sub-link { color:var(--fg-3); }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-sub-link:hover { background:color-mix(in srgb,var(--color-brand-500) 20%,var(--panel))!important; color:#fff!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-sub-link.is-active { background:color-mix(in srgb,var(--color-brand-500) 28%,var(--panel))!important; color:#fff!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-subnav { border-color:var(--line); }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-section-title { color:var(--fg-3); } html[data-theme="dark"] .portify-sidebar .portify-side-section-title i { background:var(--line); }
+html[data-theme="dark"]:not(#_) .portify-sidebar :is(.portify-side-brand-copy small,.portify-side-pro small,.portify-side-profile-copy small,.portify-side-chevron,.portify-side-profile-more) { color:var(--fg-3)!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar :is(.portify-side-pro strong,.portify-side-profile-copy strong) { color:var(--fg)!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-pro { background:color-mix(in srgb,var(--color-brand-500) 14%,var(--panel))!important; border-color:var(--line)!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-toggle:hover, html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-search-icon:hover { background:color-mix(in srgb,var(--color-brand-500) 28%,var(--panel))!important; color:#fff!important; }
+
+/* Back button: one look everywhere */
+.page-back { display:inline-flex; flex:none; align-items:center; gap:8px; height:38px; padding:0 14px 0 11px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--fg-2); font-size:13px; font-weight:700; box-shadow:0 4px 14px -10px rgba(30,20,80,.4); transition:transform .2s,border-color .2s,background .2s,color .2s; }
+.page-back svg { width:16px; height:16px; transition:transform .25s cubic-bezier(.22,1,.36,1); }
+.page-back:hover { border-color:var(--color-brand-400); background:color-mix(in srgb,var(--color-brand-500) 10%,var(--panel)); color:var(--color-brand-600); }
+.page-back:hover svg { transform:translateX(-3px); } .page-back:active { transform:scale(.96); }
+html[data-theme="dark"] .page-back:hover { color:#fff; }
+.page-back:focus-visible, .rail-menu:focus-visible { outline:2px solid var(--color-brand-400); outline-offset:2px; }
+@media print { .app-rail, .rail-menu, .rail-scrim { display:none!important; } html[data-rail] body { padding-left:0; } }
+@media (prefers-reduced-motion:reduce) { .app-rail *, .page-back * { transition:none!important; animation:none!important; } }
+
+/* Selected item keeps its gradient and white text on hover, in both themes */
+.portify-sidebar:not(#_) .portify-side-link.is-active, .portify-sidebar:not(#_) .portify-side-link.is-active:hover, .portify-sidebar:not(#_) .portify-side-sub-link.is-active, .portify-sidebar:not(#_) .portify-side-sub-link.is-active:hover { background:linear-gradient(100deg,var(--color-brand-700),var(--color-brand-500))!important; color:#fff!important; }
+.portify-sidebar:not(#_) :is(.portify-side-link.is-active,.portify-side-sub-link.is-active):is(:hover,:focus-visible) * { color:#fff!important; }
+.portify-sidebar:not(#_) .portify-side-link.is-active:hover::before { opacity:1; }
+.portify-sidebar:not(#_) .portify-side-link.is-active:hover .portify-side-icon { background:rgba(255,255,255,.2)!important; color:#fff!important; }
+html[data-theme="dark"]:not(#_) .portify-sidebar .portify-side-sub-link.is-active:hover { background:linear-gradient(100deg,var(--color-brand-700),var(--color-brand-500))!important; }
+.portify-theme-popover { z-index:90; }
+@media (max-width:640px) { .portify-theme-popover { right:auto; } }

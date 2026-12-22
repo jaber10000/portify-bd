@@ -1,0 +1,4 @@
+
+import {Suspense} from "react";import {connection} from "next/server";import {redirect} from "next/navigation";import {createClient} from "@/lib/supabase/server";import AdminShell from "@/components/admin/admin-shell";import AdminThemes from "@/components/admin/admin-themes";
+async function Content(){await connection();const s=await createClient();const{data,error}=await s.auth.getClaims();if(error||!data?.claims)redirect("/admin/login");const email=String(data.claims.email||"").toLowerCase();if(!(process.env.PORTIFY_ADMIN_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).includes(email))redirect("/admin");return <AdminShell title="Theme studio" subtitle="Catalogue metadata, pricing tiers and theme adoption."><AdminThemes/></AdminShell>}
+export default function Page(){return <Suspense fallback={<div className="p-10">Loading theme studio…</div>}><Content/></Suspense>}
