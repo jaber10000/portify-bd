@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Inter, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./theme.css";
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-theme="light" data-accent="violet" suppressHydrationWarning className={`${geistSans.variable} ${headingFont.variable} ${geistMono.variable} h-full antialiased`}>
       <head><script dangerouslySetInnerHTML={{ __html: `try{var d=document.documentElement,m=localStorage.getItem("portify-appearance")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=m;d.style.colorScheme=m;var a=localStorage.getItem("portify-color-theme");if(a)d.dataset.accent=a}catch(e){}` }} /><link rel="preload" as="image" href="/icon-192.png" /></head>
-      <body className="min-h-full flex flex-col"><Ambient /><ScrollReveal /><NavHistory /><AppRail />{children}<AppearanceToggle /></body>
+      <body className="min-h-full flex flex-col"><Ambient /><ScrollReveal /><Suspense fallback={null}><NavHistory /></Suspense><Suspense fallback={null}><AppRail /></Suspense><Suspense fallback={null}>{children}</Suspense><AppearanceToggle /></body>
     </html>
   );
 }
